@@ -6,7 +6,7 @@
 Learn to invest with play money, real prices and real news, then challenge your friends in a stock trading league.
 
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
-![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6)
+![Platforms: Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-0078D6)
 ![Built with Tauri](https://img.shields.io/badge/built%20with-Tauri%202-24C8DB)
 ![No account needed](https://img.shields.io/badge/account-not%20needed-2ea44f)
 
@@ -70,9 +70,14 @@ There is no central server. The apps in a league talk directly to each other, en
 
 ## Install
 
-Download the installer (`PaperTrade League_x.y.z_x64-setup.exe`) from [Releases](https://github.com/OneUp82/PaperTrade-League/releases) and run it. It is about 4 MB.
+Download the file for your system from [Releases](https://github.com/OneUp82/PaperTrade-League/releases):
 
-PaperTrade League runs on Windows 10 and 11. Builds for macOS and Linux are planned.
+| System | File | How to install |
+|---|---|---|
+| **Windows** 10 and 11 | `…_x64-setup.exe` | Run it. See Smart App Control below. |
+| **Linux**, most distributions | `….AppImage` | Make it executable (`chmod +x PaperTrade*.AppImage`) and run it. |
+| **Ubuntu, Debian, Mint** | `….deb` | `sudo apt install ./PaperTrade*.deb` |
+| **macOS** (Apple Silicon and Intel) | `….dmg` | Open it and drag the app to Applications. See macOS below. |
 
 ### Windows Smart App Control
 
@@ -85,11 +90,25 @@ You can check this in **Windows Security → App & browser control → Smart App
 
 If you prefer, you can build the app yourself from the source code instead (see below).
 
+### macOS
+
+The app is not notarised by Apple, so macOS may say it "cannot be opened" or "is damaged". Right-click the app in Applications and choose **Open**, then **Open** again. If macOS still refuses, run this once in Terminal:
+
+```sh
+xattr -cr "/Applications/PaperTrade League.app"
+```
+
+### Linux
+
+The app needs WebKitGTK, which most desktop distributions already have. If the AppImage does not start, install `libwebkit2gtk-4.1` from your package manager.
+
 ## Where your data is
 
 | What | Where |
 |---|---|
-| Prices, news, lists, settings, your portfolio and leagues | `%APPDATA%\no.papertradeleague.desktop\papertrade.sqlite` |
+| Prices, news, lists, settings, your portfolio and leagues | Windows: `%APPDATA%\no.papertradeleague.desktop\papertrade.sqlite` |
+| | Linux: `~/.local/share/no.papertradeleague.desktop/papertrade.sqlite` |
+| | macOS: `~/Library/Application Support/no.papertradeleague.desktop/papertrade.sqlite` |
 
 Uninstalling the app keeps this file. Delete the folder if you want to remove everything.
 

@@ -1,0 +1,68 @@
+# Builds the app for Windows, Linux and macOS and puts the files in a draft release.
+# Start it by pushing a version tag (git tag v0.5.0 && git push origin v0.5.0), or by hand
+# under Actions. Check the draft on GitHub, then press "Publish release".
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: '--bundles nsis'
+          # 22.04 so the Linux build also runs on older distributions.
+          - platform: ubuntu-22.04
+            args: '--bundles deb,appimage'
+          - platform: macos-latest
+            args: '--target universal-apple-darwin --bundles app,dmg'
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - name: Frontend dependencies
+        run: npm ci
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: 'PaperTrade League __VERSION__'
+          releaseBody: |
+            Download the file for your system:
+
+            - **Windows**: `PaperTrade.League_…_x64-setup.exe`
+            - **Linux**: `.AppImage` (runs on most distributions; make it executable first) or `.deb` (Ubuntu, Debian, Mint)
+            - **macOS**: `.dmg` (Apple Silicon and Intel)
+
+            The app is not signed with a paid certificate. See the README for how to open it on Windows and macOS.
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
