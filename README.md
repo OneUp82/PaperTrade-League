@@ -1,25 +1,78 @@
+<div align="center">
+
 # PaperTrade League
 
-Learn the stock market with play money, on your own or against friends.
+**A free stock market simulator and paper trading game.**
+Learn to invest with play money, real prices and real news, then challenge your friends in a stock trading league.
 
-PaperTrade League is a small desktop app for Windows. It shows real prices from markets around the world, lets you practise trading with play money, and lets you start a league where friends compete on the same terms. There is no account, no server of ours and no API key. Everything stays on your computer.
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
+![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6)
+![Built with Tauri](https://img.shields.io/badge/built%20with-Tauri%202-24C8DB)
+![No account needed](https://img.shields.io/badge/account-not%20needed-2ea44f)
 
-> Nothing in the app is investment advice. Prices come from a free, unofficial source and are usually 15–20 minutes delayed.
+[Download](https://github.com/OneUp82/PaperTrade-League/releases) · [Features](#features) · [Screenshots](#screenshots) · [How leagues work](#how-leagues-work) · [Build it yourself](#build-it-yourself)
 
-## What you can do
+![PaperTrade League: stock chart with news pins, your own trades and a live news feed](docs/screenshots/market.png)
 
-- **Follow markets.** Oslo, the Nordics, London, continental Europe, the US, Japan, China, Hong Kong, Korea and Taiwan, plus currencies and commodities. Charts from one day to all time, as line, area or candles, with your own chart styles.
-- **Heatmap.** See at a glance what is up and down today, by list or sector.
-- **News.** Headlines and company announcements, shown as pins in the chart together with how the price moved afterwards.
-- **Practise with play money.** Choose your start money (USD, EUR or NOK) and buy and sell at the exchange's real price. Orders, limit orders and brokerage work like at a real broker.
-- **Borrow.** Try leverage safely: borrow against your shares, pay interest per day, and see what a margin call feels like.
-- **Leagues.** Start a league, share an invite, and compete with friends. Every trade is signed and timestamped, so nobody can change their history afterwards. The apps talk directly to each other; there is no central server.
-- **Learn.** A built-in guide and glossary that explain the basics in plain words, with a "try it" task for each topic.
-- **Languages.** English, with a Norwegian language pack. More languages can be added as packs.
+</div>
+
+## Why PaperTrade League?
+
+Most people learn about the stock market by losing real money. PaperTrade League lets you make those mistakes with play money instead. You trade real stocks at the exchange's real price, see the news that moved them, and get plain-language tips from a built-in teacher. When you are ready, start a league and see who among your friends is the best investor.
+
+- **Free.** No subscription, no ads, no in-app purchases.
+- **No account.** No sign-up, no email, no API key. Open the app and start.
+- **Private.** Your portfolio, lists and settings stay on your own computer. There is no PaperTrade League server.
+- **Fair leagues.** Every trade is signed and timestamped, so nobody can edit their history or cheat on prices.
+
+> PaperTrade League is a learning tool. Nothing in it is investment advice. Prices come from a free source and are usually 15–20 minutes delayed.
+
+## Features
+
+### Real markets, real prices
+Follow stocks, ETFs and indices on Oslo Børs, Stockholm, Copenhagen, Helsinki, London, Frankfurt, Paris, Amsterdam, New York (NYSE and Nasdaq), Tokyo, Hong Kong, Shanghai, Shenzhen, Seoul and Taipei, plus currencies and commodities. Charts from one day to all time, as line, area or candlesticks, with your own chart styles, pattern detection and date comparison.
+
+### News in the chart
+Headlines and company press releases appear as pins on the chart, together with how the price moved one hour later and by the close. You learn to see what really moves a stock.
+
+### Stock heatmap
+See at a glance what is up and down today. The size of each tile is the company's value, the colour is today's move.
+
+### Paper trading with play money
+Choose your start money (USD, EUR or NOK), then buy and sell at the exchange's real price. Market orders, limit orders, brokerage fees and currency exchange work like at a real broker. "Free to trade" always shows how much cash you can still use.
+
+### Leverage and margin calls, safely
+Borrow against your shares to try leverage. Interest is counted per day, the loan has a deadline, and if your shares fall too far the broker sells for you in a margin call. A safe way to learn why leverage is risky.
+
+### Stock trading leagues with friends
+Start a league, choose the start money and length, and share an invite. Everyone trades with the same rules and the leaderboard updates by itself. See [How leagues work](#how-leagues-work).
+
+### Learn as you go
+A built-in guide explains stocks, charts, candlestick patterns, key figures such as P/E and EPS, market slang and the psychology of investing, with a "try it" task for each topic. A teacher gives tips based on your own portfolio.
+
+### Add-ons: languages and local news
+The app is in English. Languages and news from other countries are add-ons from the built-in store. The first ones are **Norwegian** (the whole app, including the Learn guide) and **Norwegian news** (E24, DN, Finansavisen, NRK and more). Add-ons are text and settings only, never code, and every one is signed, so all players run the same app.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Stock heatmap showing today's winners and losers](docs/screenshots/heatmap.png) | ![Practice portfolio with free cash, holdings and a teacher](docs/screenshots/practice.png) |
+| **Heatmap**: today's winners and losers at a glance | **Practice game**: your portfolio, free cash and tips |
+| ![Borrowing play money with interest and margin call rules](docs/screenshots/loan.png) | ![Learn guide explaining stocks in plain words](docs/screenshots/learn.png) |
+| **Loans**: learn leverage and margin calls safely | **Learn**: the basics in plain words |
+
+![Add-on store with Norwegian language pack and Norwegian news](docs/screenshots/addons.png)
+
+## How leagues work
+
+There is no central server. The apps in a league talk directly to each other, end-to-end encrypted. Each player has a key that is created on their own computer, and every trade is signed with it and stamped by a public timestamp service. Every app checks every other player's trades against the real prices at that time, so a changed history, a made-up price or a trade "back in time" is caught by everyone.
 
 ## Install
 
-Download the installer from [Releases](https://github.com/OneUp82/PaperTrade-League/releases) and run it.
+Download the installer (`PaperTrade League_x.y.z_x64-setup.exe`) from [Releases](https://github.com/OneUp82/PaperTrade-League/releases) and run it. It is about 4 MB.
+
+PaperTrade League runs on Windows 10 and 11. Builds for macOS and Linux are planned.
 
 ### Windows Smart App Control
 
@@ -76,6 +129,10 @@ Found a security problem? Please open an issue without details, or contact the m
 ## Data sources
 
 Prices and company data come from Yahoo Finance's unofficial interface. It can change without notice, and its terms apply to the data. News comes from Google News and the sources it links to.
+
+## Keywords
+
+Paper trading · stock market simulator · stock trading game · virtual stock exchange · fantasy stock league · investing game · learn to invest · stock market for beginners · trading simulator · stock heatmap · candlestick patterns · Oslo Børs · Nasdaq · NYSE · open source style, noncommercial.
 
 ## License
 
