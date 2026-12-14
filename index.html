@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaperTrade League</title>
+    <link rel="stylesheet" href="/src/app.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="logo" aria-hidden="true">PTL</span>PaperTrade</div>
+      <nav id="views" class="views" aria-label="Views">
+        <button type="button" data-view="market" class="view-btn">Market</button>
+        <button type="button" data-view="heatmap" class="view-btn">Heatmap</button>
+        <button type="button" data-view="game" class="view-btn">Practice game</button>
+        <button type="button" data-view="learn" class="view-btn">Learn</button>
+      </nav>
+      <span class="spacer"></span>
+      <div class="menu-wrap">
+        <button id="markets-pill" class="game-pill markets-pill" type="button" aria-haspopup="menu" title="Which exchanges are open now"></button>
+        <div id="markets-menu" class="dropdown markets-menu" hidden></div>
+      </div>
+      <button id="game-pill" class="game-pill" type="button" title="Your practice portfolio" hidden></button>
+      <div class="search">
+        <input id="search" type="search" placeholder="Search for a stock, e.g. Apple or NVDA" autocomplete="off" spellcheck="false" aria-label="Search for a stock" />
+        <div id="search-results" class="dropdown" hidden></div>
+      </div>
+      <button id="store-btn" class="chip store-btn" type="button" title="Add-ons: languages and news sources">Add-ons</button>
+      <select id="lang-pick" class="mini-select lang-pick" aria-label="Language" title="Language"></select>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main id="layout" class="layout view" data-view="market">
+      <aside class="watch" aria-label="Stocks in the list">
+        <div class="watch-head">
+          <div class="menu-wrap grow">
+            <button id="list-picker" class="list-picker" type="button" aria-haspopup="menu"><span id="list-dot" class="mdot" aria-hidden="true"></span><span id="list-title"></span><span class="caret" aria-hidden="true"></span></button>
+            <div id="list-menu" class="dropdown list-menu" hidden></div>
+          </div>
+          <button id="list-more" class="icon-btn" type="button" title="Rename or delete the list" aria-label="Edit the list">⋯</button>
+        </div>
+        <div class="watch-sub">
+          <span id="list-count" class="sub"></span>
+          <select id="list-sort" class="mini-select" aria-label="Sort the list" title="Sort the stocks in the list">
+            <option value="manual">My order</option>
+            <option value="name">A–Z</option>
+            <option value="up">Most up today</option>
+            <option value="down">Most down today</option>
+          </select>
+          <label class="mini-toggle" title="Show prices converted to Norwegian kroner"><input type="checkbox" id="nok-toggle" /> In NOK</label>
+        </div>
+        <ul id="watchlist"></ul>
+      </aside>
+
+      <section class="detail" id="detail">
+        <div class="quote-head">
+          <div class="q-left">
+            <h1 id="q-name">Choose a stock</h1>
+            <div id="q-sub" class="sub"></div>
+          </div>
+          <div class="q-right">
+            <div><span id="q-price" class="big"></span> <span id="q-cur" class="sub"></span></div>
+            <div id="q-change"></div>
+            <div id="q-nok" class="sub"></div>
+            <div class="q-actions">
+              <button id="btn-trade" class="primary small" type="button" title="Buy or sell in the practice game, with play money">Buy / sell</button>
+              <button id="btn-alert" class="chip small" type="button" title="Get a message when the price reaches a level">Alert</button>
+              <div class="menu-wrap">
+                <button id="btn-lists" class="chip small" type="button" title="Add to or remove from lists">Lists</button>
+                <div id="lists-menu" class="dropdown right" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div id="ranges" class="seg" role="tablist" aria-label="Period"></div>
+          <div id="types" class="seg" aria-label="Chart type"></div>
+          <div class="actions">
+          <button id="tg-media" class="toggle" type="button" role="switch" aria-checked="false" title="News articles from serious media as pins in the chart"><span class="knob"></span>News</button>
+          <button id="tg-company" class="toggle company" type="button" role="switch" aria-checked="false" title="The company's own releases as pins in the chart"><span class="knob"></span>From the company</button>
+          <button id="tg-patterns" class="toggle patterns" type="button" role="switch" aria-checked="false" title="Mark candlestick patterns in the chart, and see whether they came true"><span class="knob"></span>Patterns</button>
+          <div class="menu-wrap">
+            <button id="btn-tools" class="chip" type="button">Compare</button>
+            <div id="tools-menu" class="dropdown right" hidden></div>
+          </div>
+          <div class="menu-wrap">
+            <button id="btn-style" class="chip" type="button">Chart style</button>
+            <div id="style-menu" class="dropdown right" hidden></div>
+          </div>
+          </div>
+        </div>
+
+        <div id="compare-bar" class="compare-bar" hidden>
+          <label>From <input id="cmp-from" type="date" /></label>
+          <label>To <input id="cmp-to" type="date" /></label>
+          <button id="cmp-run" class="primary" type="button">Calculate</button>
+          <button id="cmp-show" class="chip" type="button">Show the period in the chart</button>
+          <span class="hint">Or click two places in the chart.</span>
+          <span id="cmp-error" class="error"></span>
+          <button id="cmp-close" class="icon-btn" type="button" title="Close" aria-label="Close">✕</button>
+        </div>
+
+        <div id="overlay-bar" class="compare-bar" hidden>
+          <span class="bar-label">Compared in percent with</span>
+          <div id="overlay-chips" class="overlay-chips"></div>
+          <div class="search mini">
+            <input id="overlay-search" type="search" placeholder="Add a stock …" autocomplete="off" spellcheck="false" aria-label="Add a stock to the comparison" />
+            <div id="overlay-results" class="dropdown" hidden></div>
+          </div>
+          <span class="spacer"></span>
+          <button id="overlay-close" class="icon-btn" type="button" title="Close the comparison" aria-label="Close">✕</button>
+        </div>
+
+        <div id="chart" class="chart"></div>
+        <div id="patterns-panel" class="patterns-panel" hidden></div>
+        <div id="compare-result" class="compare-result" hidden></div>
+        <div id="stats" class="stats"></div>
+        <div id="about" class="about"></div>
+        <footer id="source" class="source"></footer>
+      </section>
+
+      <aside class="newspanel" id="newspanel" aria-label="News">
+        <div class="news-head">
+          <span>News</span>
+          <div class="menu-wrap">
+            <button id="btn-sources" class="chip small" type="button">Sources</button>
+            <div id="sources-menu" class="dropdown right" hidden></div>
+          </div>
+        </div>
+        <div id="news-status" class="sub"></div>
+        <div id="news-list"></div>
+      </aside>
+    </main>
+
+    <section id="view-heatmap" class="view page" data-view="heatmap" hidden></section>
+    <section id="view-game" class="view page" data-view="game" hidden></section>
+    <section id="view-learn" class="view page learn" data-view="learn" hidden></section>
+
+    <div id="popover" class="popover" hidden></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <dialog id="dlg-trade" class="trade">
+      <div id="trade-body"></div>
+    </dialog>
+
+    <dialog id="dlg-list">
+      <h2 id="dlg-list-title">New list</h2>
+      <input id="dlg-list-name" maxlength="40" placeholder="Renewable energy" />
+      <div id="dlg-list-error" class="error"></div>
+      <div class="dlg-buttons">
+        <button id="dlg-list-cancel" type="button">Cancel</button>
+        <button id="dlg-list-ok" class="primary" type="button">Save</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-confirm">
+      <p id="dlg-confirm-text"></p>
+      <div class="dlg-buttons">
+        <button id="dlg-confirm-cancel" type="button">Cancel</button>
+        <button id="dlg-confirm-ok" class="danger" type="button">Delete</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-style" class="wide">
+      <h2>Edit chart style</h2>
+      <div id="style-form" class="style-form"></div>
+      <div class="dlg-buttons">
+        <button id="style-delete" class="danger" type="button">Delete the style</button>
+        <span class="spacer"></span>
+        <button id="style-cancel" type="button">Cancel</button>
+        <button id="style-save" class="primary" type="button">Save</button>
+      </div>
+    </dialog>
+  </body>
+</html>

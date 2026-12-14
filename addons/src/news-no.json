@@ -1,0 +1,24 @@
+{
+ "format": "ptl-addon/1",
+ "id": "news-no",
+ "kind": "news",
+ "name": "Norske nyheter",
+ "version": "1.0.0",
+ "description": "Nyheter fra norske medier som E24, DN, Finansavisen og NRK, ved siden av de engelske.",
+ "author": "PaperTrade League",
+ "minApp": "0.5.0",
+ "news": {
+  "hl": "no",
+  "gl": "NO",
+  "ceid": "NO:no",
+  "sites": [
+   "e24.no",
+   "dn.no",
+   "finansavisen.no",
+   "nrk.no",
+   "aftenposten.no",
+   "tu.no",
+   "vg.no"
+  ]
+ }
+}

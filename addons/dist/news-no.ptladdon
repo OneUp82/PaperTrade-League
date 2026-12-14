@@ -1,0 +1,5 @@
+{
+  "format": "ptl-signed/1",
+  "body": "{\"author\":\"PaperTrade League\",\"description\":\"Nyheter fra norske medier som E24, DN, Finansavisen og NRK, ved siden av de engelske.\",\"format\":\"ptl-addon/1\",\"id\":\"news-no\",\"kind\":\"news\",\"minApp\":\"0.5.0\",\"name\":\"Norske nyheter\",\"news\":{\"ceid\":\"NO:no\",\"gl\":\"NO\",\"hl\":\"no\",\"sites\":[\"e24.no\",\"dn.no\",\"finansavisen.no\",\"nrk.no\",\"aftenposten.no\",\"tu.no\",\"vg.no\"]},\"version\":\"1.0.0\"}",
+  "sig": "Vip40DoOS2C/4HcBNuzMwRaI+cf9JucLYfS2p0uuykMV0xCITlyLVqbxDI233gRrrXX+cXIITeoKvVxF+RfTDQ=="
+}

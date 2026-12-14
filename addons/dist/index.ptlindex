@@ -1,0 +1,5 @@
+{
+  "format": "ptl-signed/1",
+  "body": "{\"addons\":[{\"author\":\"PaperTrade League\",\"description\":\"Hele appen på norsk: menyer, forklaringer, Lær-sidene og meldinger. Selskapsbeskrivelser hentes på norsk når de finnes.\",\"file\":\"lang-no.ptladdon\",\"id\":\"lang-no\",\"kind\":\"language\",\"minApp\":\"0.5.0\",\"name\":\"Norsk\",\"sha256\":\"57cb6d878cbe105c0182b78d1255ac69cc77c7d349c13b20880e16faa0e2c9bc\",\"size\":95684,\"version\":\"1.0.0\"},{\"author\":\"PaperTrade League\",\"description\":\"Nyheter fra norske medier som E24, DN, Finansavisen og NRK, ved siden av de engelske.\",\"file\":\"news-no.ptladdon\",\"id\":\"news-no\",\"kind\":\"news\",\"minApp\":\"0.5.0\",\"name\":\"Norske nyheter\",\"sha256\":\"d4f2a155bb60fb170c2e47c1c4f4e8d6e938e5e4a180a26e6c1155639e7f57f4\",\"size\":581,\"version\":\"1.0.0\"}],\"format\":\"ptl-addons-index/1\",\"published\":1797283484}",
+  "sig": "Uyji1QSG93EhMTk1Tlq8f2UM8u3a3VCg/+R5HINzTKNEY8NHiphSJFKsdpCbwaN0IR84WhAa4U8Bih6EhhlCDQ=="
+}
